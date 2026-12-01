@@ -57,6 +57,9 @@ arabic-ner/
 │   ├── evaluate.py             # 2.1–2.2 seqeval metrics + per-class report
 │   ├── results.py              # 2.3 unified results writer + table generator
 │   ├── compare.py              # 7.1 aggregate + comparison table
+│   ├── error_analysis.py       # 7.2 cross-model span errors + examples
+│   ├── significance.py         # 7.3 paired sentence bootstrap
+│   ├── plots.py                # 7.4 comparison figures
 │   ├── baseline.py             # 2.4 all-O floor predictions/metrics
 │   ├── approach_1_crf/
 │   │   ├── __init__.py
@@ -200,6 +203,9 @@ make predict M=crf
 make evaluate M=crf
 make hparam M=marbert   # optional: src/<approach>/hparam_search.py
 make compare     # regenerate results + README table
+make analysis    # reports/analysis/error_analysis.{md,json}
+make significance # reports/analysis/significance.{md,json}
+make plots       # results/plots/model_{f1,entity_f1}_comparison.png
 ```
 
 Member-specific equivalent (must produce identical artifacts):

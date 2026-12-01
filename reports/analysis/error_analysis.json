@@ -1,0 +1,340 @@
+{
+  "split": "test",
+  "models": [
+    "crf",
+    "arabert",
+    "marbert"
+  ],
+  "gold_spans": 11259,
+  "per_model": {
+    "crf": {
+      "overall": {
+        "gold": 11259,
+        "predicted": 10282,
+        "correct": 8749,
+        "wrong_type": 485,
+        "boundary": 1190,
+        "missed": 835,
+        "spurious": 63
+      },
+      "by_entity": {
+        "PER": {
+          "gold": 3850,
+          "predicted": 3490,
+          "correct": 2979,
+          "wrong_type": 0,
+          "boundary": 398,
+          "missed": 473,
+          "spurious": 195
+        },
+        "ORG": {
+          "gold": 3629,
+          "predicted": 3362,
+          "correct": 2827,
+          "wrong_type": 0,
+          "boundary": 273,
+          "missed": 529,
+          "spurious": 288
+        },
+        "LOC": {
+          "gold": 3780,
+          "predicted": 3430,
+          "correct": 2943,
+          "wrong_type": 0,
+          "boundary": 231,
+          "missed": 606,
+          "spurious": 296
+        }
+      }
+    },
+    "arabert": {
+      "overall": {
+        "gold": 11259,
+        "predicted": 11381,
+        "correct": 10349,
+        "wrong_type": 399,
+        "boundary": 418,
+        "missed": 93,
+        "spurious": 127
+      },
+      "by_entity": {
+        "PER": {
+          "gold": 3850,
+          "predicted": 3909,
+          "correct": 3621,
+          "wrong_type": 0,
+          "boundary": 109,
+          "missed": 120,
+          "spurious": 167
+        },
+        "ORG": {
+          "gold": 3629,
+          "predicted": 3746,
+          "correct": 3261,
+          "wrong_type": 0,
+          "boundary": 152,
+          "missed": 216,
+          "spurious": 323
+        },
+        "LOC": {
+          "gold": 3780,
+          "predicted": 3726,
+          "correct": 3467,
+          "wrong_type": 0,
+          "boundary": 87,
+          "missed": 226,
+          "spurious": 176
+        }
+      }
+    },
+    "marbert": {
+      "overall": {
+        "gold": 11259,
+        "predicted": 11349,
+        "correct": 10088,
+        "wrong_type": 516,
+        "boundary": 553,
+        "missed": 102,
+        "spurious": 135
+      },
+      "by_entity": {
+        "PER": {
+          "gold": 3850,
+          "predicted": 3836,
+          "correct": 3497,
+          "wrong_type": 0,
+          "boundary": 160,
+          "missed": 193,
+          "spurious": 195
+        },
+        "ORG": {
+          "gold": 3629,
+          "predicted": 3717,
+          "correct": 3149,
+          "wrong_type": 0,
+          "boundary": 202,
+          "missed": 278,
+          "spurious": 367
+        },
+        "LOC": {
+          "gold": 3780,
+          "predicted": 3796,
+          "correct": 3442,
+          "wrong_type": 0,
+          "boundary": 103,
+          "missed": 235,
+          "spurious": 256
+        }
+      }
+    }
+  },
+  "cross_model": {
+    "shared_correct": 8372,
+    "shared_missed": 547,
+    "unique_missed": {
+      "crf": 1963,
+      "arabert": 363,
+      "marbert": 624
+    },
+    "only_model_correct": {
+      "crf": 132,
+      "arabert": 328,
+      "marbert": 150
+    }
+  },
+  "examples": [
+    {
+      "kind": "wrong_type",
+      "id": 9,
+      "span": [
+        "PER",
+        1,
+        4
+      ],
+      "tokens": [
+        "تحويل",
+        "نديم",
+        "كريم",
+        "المقصوصي"
+      ],
+      "gold": [
+        "O",
+        "B-PER",
+        "I-PER",
+        "I-PER"
+      ],
+      "predictions": {
+        "crf": [
+          "O",
+          "B-ORG",
+          "I-ORG",
+          "I-ORG"
+        ],
+        "arabert": [
+          "O",
+          "B-PER",
+          "I-PER",
+          "I-PER"
+        ],
+        "marbert": [
+          "O",
+          "B-PER",
+          "I-PER",
+          "I-PER"
+        ]
+      }
+    },
+    {
+      "kind": "only_model_correct",
+      "id": 18,
+      "span": [
+        "ORG",
+        0,
+        3
+      ],
+      "tokens": [
+        "مومويرو",
+        "كلوفر",
+        "زد"
+      ],
+      "gold": [
+        "B-ORG",
+        "I-ORG",
+        "I-ORG"
+      ],
+      "predictions": {
+        "crf": [
+          "B-PER",
+          "I-PER",
+          "I-PER"
+        ],
+        "arabert": [
+          "B-ORG",
+          "I-ORG",
+          "I-ORG"
+        ],
+        "marbert": [
+          "B-PER",
+          "I-PER",
+          "I-PER"
+        ]
+      }
+    },
+    {
+      "kind": "boundary",
+      "id": 25,
+      "span": [
+        "ORG",
+        2,
+        4
+      ],
+      "tokens": [
+        "ادارت",
+        "شركة",
+        "يونيفرسال",
+        "استوديو",
+        "حملة",
+        "التوزيع",
+        "في",
+        "جميع",
+        "أنحاء",
+        "العالم،",
+        "بالإضافة",
+        "إلى",
+        "إصدارات",
+        "ثانوية",
+        "من",
+        "قبل",
+        "الأقسام",
+        "الأخرى",
+        "."
+      ],
+      "gold": [
+        "O",
+        "O",
+        "B-ORG",
+        "I-ORG",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O",
+        "O"
+      ],
+      "predictions": {
+        "crf": [
+          "O",
+          "B-ORG",
+          "I-ORG",
+          "I-ORG",
+          "I-ORG",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O"
+        ],
+        "arabert": [
+          "O",
+          "O",
+          "B-ORG",
+          "I-ORG",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O"
+        ],
+        "marbert": [
+          "O",
+          "O",
+          "B-ORG",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O"
+        ]
+      }
+    }
+  ]
+}
