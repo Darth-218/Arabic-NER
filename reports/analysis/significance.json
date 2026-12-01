@@ -1,0 +1,132 @@
+{
+  "split": "test",
+  "method": "paired sentence bootstrap over entity-level micro F1",
+  "n_boot": 2000,
+  "seed": 42,
+  "models": [
+    "crf",
+    "arabert",
+    "marbert"
+  ],
+  "model_results": {
+    "crf": {
+      "observed": {
+        "precision": 0.8509,
+        "recall": 0.7771,
+        "f1": 0.8123
+      },
+      "bootstrap": {
+        "precision": {
+          "mean": 0.8509,
+          "ci_low": 0.8435,
+          "ci_high": 0.8581
+        },
+        "recall": {
+          "mean": 0.777,
+          "ci_low": 0.768,
+          "ci_high": 0.786
+        },
+        "f1": {
+          "mean": 0.8123,
+          "ci_low": 0.8044,
+          "ci_high": 0.8199
+        }
+      },
+      "counts": {
+        "true_positive": 8749,
+        "false_positive": 1533,
+        "false_negative": 2510
+      }
+    },
+    "arabert": {
+      "observed": {
+        "precision": 0.9093,
+        "recall": 0.9192,
+        "f1": 0.9142
+      },
+      "bootstrap": {
+        "precision": {
+          "mean": 0.9095,
+          "ci_low": 0.903,
+          "ci_high": 0.9157
+        },
+        "recall": {
+          "mean": 0.9193,
+          "ci_low": 0.9136,
+          "ci_high": 0.9249
+        },
+        "f1": {
+          "mean": 0.9144,
+          "ci_low": 0.9087,
+          "ci_high": 0.9201
+        }
+      },
+      "counts": {
+        "true_positive": 10349,
+        "false_positive": 1032,
+        "false_negative": 910
+      }
+    },
+    "marbert": {
+      "observed": {
+        "precision": 0.8889,
+        "recall": 0.896,
+        "f1": 0.8924
+      },
+      "bootstrap": {
+        "precision": {
+          "mean": 0.8889,
+          "ci_low": 0.8822,
+          "ci_high": 0.8957
+        },
+        "recall": {
+          "mean": 0.896,
+          "ci_low": 0.8897,
+          "ci_high": 0.9024
+        },
+        "f1": {
+          "mean": 0.8925,
+          "ci_low": 0.8861,
+          "ci_high": 0.899
+        }
+      },
+      "counts": {
+        "true_positive": 10088,
+        "false_positive": 1261,
+        "false_negative": 1171
+      }
+    }
+  },
+  "pairwise": [
+    {
+      "model_a": "crf",
+      "model_b": "arabert",
+      "observed_f1_difference": -0.1019,
+      "ci_low": -0.11,
+      "ci_high": -0.0945,
+      "probability_a_better": 0.0,
+      "p_value": 0.0005,
+      "n_boot": 2000
+    },
+    {
+      "model_a": "crf",
+      "model_b": "marbert",
+      "observed_f1_difference": -0.0801,
+      "ci_low": -0.0877,
+      "ci_high": -0.0724,
+      "probability_a_better": 0.0,
+      "p_value": 0.0005,
+      "n_boot": 2000
+    },
+    {
+      "model_a": "arabert",
+      "model_b": "marbert",
+      "observed_f1_difference": 0.0218,
+      "ci_low": 0.0167,
+      "ci_high": 0.027,
+      "probability_a_better": 1.0,
+      "p_value": 0.0005,
+      "n_boot": 2000
+    }
+  ]
+}

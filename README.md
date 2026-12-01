@@ -105,5 +105,5 @@ Each member is responsible for training and evaluating their specific model. Ple
 | :--- | :--- | :--- | :--- | :--- |
 | Classical | CRF | 0.8509 | 0.7771 | 0.8123 |
 | Multilingual | mBERT | - | - | - |
-| Arabic Transformer | AraBERT | - | - | - |
+| Arabic Transformer | AraBERT | 0.9093 | 0.9192 | 0.9142 |
 | Advanced Arabic | MARBERT | 0.8889 | 0.8960 | 0.8924 |

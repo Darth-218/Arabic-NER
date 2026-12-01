@@ -6,7 +6,7 @@ APPROACH_mbert := approach_2_mbert
 APPROACH_arabert := approach_3_arabert
 APPROACH_marbert := approach_4_marbert
 
-.PHONY: help install install-data install-cpu install-gpu baseline test data eda quality train predict evaluate hparam compare clean
+.PHONY: help install install-data install-cpu install-gpu baseline test data eda quality train predict evaluate hparam compare analysis significance plots clean
 
 help:
 	@echo "Arabic NER — available targets"
@@ -24,6 +24,9 @@ help:
 	@echo "  make evaluate MODEL=crf Evaluate predictions"
 	@echo "  make hparam MODEL=marbert Run the approach's hparam_search.py"
 	@echo "  make compare            Regenerate the comparison table"
+	@echo "  make analysis           Cross-model error analysis"
+	@echo "  make significance       Paired bootstrap comparison"
+	@echo "  make plots              Generate comparison figures"
 	@echo "  make clean              Remove caches"
 
 install: install-data
@@ -66,6 +69,15 @@ hparam:
 
 compare:
 	$(PY) src/compare.py
+
+analysis:
+	$(PY) src/error_analysis.py
+
+significance:
+	$(PY) src/significance.py
+
+plots:
+	$(PY) src/plots.py
 
 clean:
 	find . -type d -name __pycache__ -prune -exec rm -rf {} +
