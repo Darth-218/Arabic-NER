@@ -180,15 +180,15 @@ pred: O O I-ORG I-ORG O O O O O O
   most where morphology and naming conventions matter.
 - Wrong-type errors dominate (630 of 1,267), led by LOC↔ORG; boundary errors
   (515) are a close second and often drop the first word of a multi-word name.
-- Some disagreements are annotation noise rather than model defects; they are
-  likely shared with the other models and belong in the cross-model analysis
-  (issue 7.2, M1).
+- Some disagreements are annotation noise rather than model defects; the
+  completed cross-model analysis shows which spans are also missed by the other
+  models.
 
-## What to compare with teammates
+## Cross-model context
 
-- M1's cross-model error analysis (`reports/analysis/error_analysis.md`) should
-  show which of these spans are also missed by AraBERT/MARBERT. Errors shared by
-  all four approaches are more likely dataset/label issues than model defects.
+- The completed four-model analysis is in
+  `reports/analysis/error_analysis.md`: 8,213 gold spans (72.9%) are correct in
+  all four models, and 461 (4.1%) are missed by all four.
 - mBERT has broad multilingual coverage but no Arabic-specific pretraining;
-  AraBERT (news/MSA) and MARBERT (tweets/dialects) are expected to be stronger
-  on Arabic morphology, which is what the per-entity gaps above show.
+  AraBERT (news/MSA) and MARBERT (tweets/dialects) are stronger on Arabic
+  morphology, which is what the per-entity gaps above show.

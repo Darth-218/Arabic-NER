@@ -2,6 +2,7 @@
   "split": "test",
   "models": [
     "crf",
+    "mbert",
     "arabert",
     "marbert"
   ],
@@ -44,6 +45,46 @@
           "boundary": 231,
           "missed": 606,
           "spurious": 296
+        }
+      }
+    },
+    "mbert": {
+      "overall": {
+        "gold": 11259,
+        "predicted": 11426,
+        "correct": 9992,
+        "wrong_type": 527,
+        "boundary": 635,
+        "missed": 105,
+        "spurious": 186
+      },
+      "by_entity": {
+        "PER": {
+          "gold": 3850,
+          "predicted": 3907,
+          "correct": 3493,
+          "wrong_type": 0,
+          "boundary": 179,
+          "missed": 178,
+          "spurious": 239
+        },
+        "ORG": {
+          "gold": 3629,
+          "predicted": 3680,
+          "correct": 3079,
+          "wrong_type": 0,
+          "boundary": 224,
+          "missed": 326,
+          "spurious": 380
+        },
+        "LOC": {
+          "gold": 3780,
+          "predicted": 3839,
+          "correct": 3420,
+          "wrong_type": 0,
+          "boundary": 112,
+          "missed": 248,
+          "spurious": 311
         }
       }
     },
@@ -129,17 +170,19 @@
     }
   },
   "cross_model": {
-    "shared_correct": 8372,
-    "shared_missed": 547,
+    "shared_correct": 8213,
+    "shared_missed": 461,
     "unique_missed": {
-      "crf": 1963,
-      "arabert": 363,
-      "marbert": 624
+      "crf": 2049,
+      "mbert": 806,
+      "arabert": 449,
+      "marbert": 710
     },
     "only_model_correct": {
-      "crf": 132,
-      "arabert": 328,
-      "marbert": 150
+      "crf": 108,
+      "mbert": 86,
+      "arabert": 170,
+      "marbert": 80
     }
   },
   "examples": [
@@ -169,6 +212,12 @@
           "B-ORG",
           "I-ORG",
           "I-ORG"
+        ],
+        "mbert": [
+          "O",
+          "B-PER",
+          "I-PER",
+          "I-PER"
         ],
         "arabert": [
           "O",
@@ -207,6 +256,11 @@
           "B-PER",
           "I-PER",
           "I-PER"
+        ],
+        "mbert": [
+          "B-PER",
+          "I-PER",
+          "O"
         ],
         "arabert": [
           "B-ORG",
@@ -277,6 +331,27 @@
           "I-ORG",
           "I-ORG",
           "I-ORG",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O",
+          "O"
+        ],
+        "mbert": [
+          "O",
+          "O",
+          "B-ORG",
+          "I-ORG",
+          "O",
           "O",
           "O",
           "O",

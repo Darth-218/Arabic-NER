@@ -374,8 +374,8 @@ def render_report(data: dict[str, Any]) -> str:
         "The gaps above separate failed spans into wrong entity type, boundary "
         "mistakes, and complete misses. Errors shared by every model are the best "
         "candidates for dataset/label ambiguity; errors unique to one model point "
-        "to model-specific weaknesses. Re-run this script after mBERT predictions "
-        "exist to complete the four-model comparison.",
+        "to model-specific weaknesses. Re-run this script whenever a canonical "
+        "prediction artifact changes.",
         "",
         "## Limitations",
         "",
