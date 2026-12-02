@@ -123,12 +123,12 @@ Per-model commands, hardware notes, and error analyses are in
 
 Canonical entity-level seqeval micro scores on the 10,000-sentence test split.
 Values are generated from `results/metrics/*.json` by `make compare`; do not
-hand-edit them. mBERT is pending its full run.
+hand-edit them. mBERT is deferred and intentionally shown as `__pending__`.
 
 | Approach | Model | Precision | Recall | F1-Score |
 | :--- | :--- | :--- | :--- | :--- |
 | Classical | CRF | 0.8509 | 0.7771 | 0.8123 |
-| Multilingual | mBERT | - | - | - |
+| Multilingual | mBERT | __pending__ | __pending__ | __pending__ |
 | Arabic Transformer | AraBERT | 0.9093 | 0.9192 | 0.9142 |
 | Advanced Arabic | MARBERT | 0.8889 | 0.8960 | 0.8924 |
 
@@ -151,7 +151,7 @@ confidence intervals are in [`reports/phase1/report.md`](reports/phase1/report.m
 - **Transformers:** single NVIDIA GPU expected. The AraBERT retrain takes
   ~16 minutes on a 4 GB RTX 3050 (5,000 optimizer steps); the optional
   validation search is ~67 minutes for 5 trials. MARBERT artifacts were produced
-  on member hardware; mBERT is still pending.
+  on member hardware; mBERT is deferred (`__pending__`).
 - **Tests:** `make test` runs the offline unit suite (154 tests); data-dependent
   scripts need `make data` first.
 
