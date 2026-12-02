@@ -131,7 +131,7 @@ dropping the first word of a multi-word name. All three transformer approaches
 share `max_len=128`, and truncation affects only one test sentence (2 tail words,
 <0.01%), so it does not explain the gap. The per-entity gaps (largest on ORG)
 are the signature of missing Arabic-specific pretraining; shared versus
-mBERT-unique examples are handed to M1's cross-model analysis (issue 7.2).
+mBERT-unique examples are summarised in `reports/analysis/error_analysis.md`.
 
 ## 7. Reproducibility
 

@@ -82,13 +82,18 @@ download starts, so typos fail in seconds instead of after an hour.
 
 ## Hyperparameter search
 
+**Status: intentionally skipped for the Phase 1 deliverable.** The script is
+kept for future work, but no reportable search was completed and the shipped
+default config was not retrained. See
+`reports/analysis/mbert_hparam_search.md`.
+
 ```bash
 python src/approach_2_mbert/hparam_search.py --dry-run   # print the plan
 python src/approach_2_mbert/hparam_search.py             # run the staged search
 ```
 
 Trials run through the same code path as `train.py`, select on **validation F1**
-(test is untouched until issue 4.4), and save no checkpoints. Stages:
+(test is untouched until the final evaluation), and save no checkpoints. Stages:
 
 | Stage | Knobs | Values |
 | :--- | :--- | :--- |
@@ -97,10 +102,10 @@ Trials run through the same code path as `train.py`, select on **validation F1**
 | 3 | batch size | best lr+epochs with batch 8 |
 | 4 | max_len | best lr+epochs+batch with max_len 96 |
 
-Outputs: `reports/analysis/mbert_hparam_search.json` (machine-readable) and
-`.md` (table for the report). The winning values are then written into
-`configs/mbert.yaml`, and that config is retrained once for the reportable
-model — the search's validation score is **not** the reported result.
+If revisited, the winning values should be written into `configs/mbert.yaml`
+and that config retrained once for the reportable model — the search's
+validation score is **not** a reportable result. No search JSON exists for the
+current deliverable because the search was skipped.
 
 ## Tests
 

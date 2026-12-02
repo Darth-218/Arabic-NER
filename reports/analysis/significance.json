@@ -5,6 +5,7 @@
   "seed": 42,
   "models": [
     "crf",
+    "mbert",
     "arabert",
     "marbert"
   ],
@@ -36,6 +37,35 @@
         "true_positive": 8749,
         "false_positive": 1533,
         "false_negative": 2510
+      }
+    },
+    "mbert": {
+      "observed": {
+        "precision": 0.8745,
+        "recall": 0.8875,
+        "f1": 0.8809
+      },
+      "bootstrap": {
+        "precision": {
+          "mean": 0.8746,
+          "ci_low": 0.8674,
+          "ci_high": 0.8815
+        },
+        "recall": {
+          "mean": 0.8876,
+          "ci_low": 0.8808,
+          "ci_high": 0.8939
+        },
+        "f1": {
+          "mean": 0.881,
+          "ci_low": 0.8742,
+          "ci_high": 0.8874
+        }
+      },
+      "counts": {
+        "true_positive": 9992,
+        "false_positive": 1434,
+        "false_negative": 1267
       }
     },
     "arabert": {
@@ -100,6 +130,16 @@
   "pairwise": [
     {
       "model_a": "crf",
+      "model_b": "mbert",
+      "observed_f1_difference": -0.0686,
+      "ci_low": -0.0761,
+      "ci_high": -0.0609,
+      "probability_a_better": 0.0,
+      "p_value": 0.0005,
+      "n_boot": 2000
+    },
+    {
+      "model_a": "crf",
       "model_b": "arabert",
       "observed_f1_difference": -0.1019,
       "ci_low": -0.11,
@@ -114,6 +154,26 @@
       "observed_f1_difference": -0.0801,
       "ci_low": -0.0877,
       "ci_high": -0.0724,
+      "probability_a_better": 0.0,
+      "p_value": 0.0005,
+      "n_boot": 2000
+    },
+    {
+      "model_a": "mbert",
+      "model_b": "arabert",
+      "observed_f1_difference": -0.0333,
+      "ci_low": -0.0392,
+      "ci_high": -0.0276,
+      "probability_a_better": 0.0,
+      "p_value": 0.0005,
+      "n_boot": 2000
+    },
+    {
+      "model_a": "mbert",
+      "model_b": "marbert",
+      "observed_f1_difference": -0.0115,
+      "ci_low": -0.0175,
+      "ci_high": -0.0054,
       "probability_a_better": 0.0,
       "p_value": 0.0005,
       "n_boot": 2000

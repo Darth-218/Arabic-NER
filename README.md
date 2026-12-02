@@ -5,6 +5,8 @@ This repository contains the code, data processing scripts, and results for the 
 
 Following the course guidelines for Phase 1 and Phase 2, this project is structured as a **Comparative Study**. Our goal is to identify Persons (`PER`), Organizations (`ORG`), and Locations (`LOC`) in Arabic text using the WikiANN dataset. To fulfill the requirement that each team member implements a distinct approach, we compare classical machine learning methods against multilingual and Arabic-specific Transformer architectures.
 
+**Phase 1 is complete:** all four approaches (CRF, mBERT, AraBERT, MARBERT) have canonical metrics, predictions, reports, and analysis. Start with the [project guide](docs/PROJECT_GUIDE.md) and [model guide](docs/MODELS.md).
+
 > **Planning & conventions:** see [`ROADMAP.md`](ROADMAP.md) for the authoritative
 > directory structure, shared interfaces, evaluation schema, and the issue breakdown
 > each member is responsible for. All work must follow that Canonical Contract.
@@ -28,9 +30,13 @@ To satisfy the Phase 1 requirement that *each team member implements one approac
 
 ## 📂 Repository Structure
 The full canonical layout is defined in [`ROADMAP.md` §2.1](ROADMAP.md#21-canonical-repository-structure).
+Full documentation: [project guide](docs/PROJECT_GUIDE.md) and
+[model guide](docs/MODELS.md).
+
 Summary:
 ```text
 ├── data/                    # Dataset loader + EDA (Member 1)
+├── docs/                    # Project and per-model documentation
 ├── src/
 │   ├── common/              # Labels, seeding, logging (shared source of truth)
 │   ├── data_utils.py        # Tokenization + sub-word label alignment
@@ -122,13 +128,13 @@ Per-model commands, hardware notes, and error analyses are in
 ## 📈 Comparative Results (Phase 1)
 
 Canonical entity-level seqeval micro scores on the 10,000-sentence test split.
-Values are generated from `results/metrics/*.json` by `make compare`; do not
-hand-edit them. mBERT is deferred and intentionally shown as `__pending__`.
+All four approaches are complete. Values are generated from
+`results/metrics/*.json` by `make compare`; do not hand-edit them.
 
 | Approach | Model | Precision | Recall | F1-Score |
 | :--- | :--- | :--- | :--- | :--- |
 | Classical | CRF | 0.8509 | 0.7771 | 0.8123 |
-| Multilingual | mBERT | __pending__ | __pending__ | __pending__ |
+| Multilingual | mBERT | 0.8745 | 0.8875 | 0.8809 |
 | Arabic Transformer | AraBERT | 0.9093 | 0.9192 | 0.9142 |
 | Advanced Arabic | MARBERT | 0.8889 | 0.8960 | 0.8924 |
 
@@ -148,11 +154,12 @@ confidence intervals are in [`reports/phase1/report.md`](reports/phase1/report.m
 | Reports and figures | `reports/`, `results/plots/` |
 
 - **CRF:** CPU only; training and prediction are minutes on a laptop CPU.
-- **Transformers:** single NVIDIA GPU expected. The AraBERT retrain takes
-  ~16 minutes on a 4 GB RTX 3050 (5,000 optimizer steps); the optional
-  validation search is ~67 minutes for 5 trials. MARBERT artifacts were produced
-  on member hardware; mBERT is deferred (`__pending__`).
-- **Tests:** `make test` runs the offline unit suite (154 tests); data-dependent
+- **Transformers:** a GPU is strongly recommended but CPU is supported. The
+  AraBERT retrain takes ~16 minutes on a 4 GB RTX 3050 (5,000 optimizer steps);
+  the optional validation search is ~67 minutes for 5 trials. mBERT's canonical
+  run took ~5.3 hours on Apple MPS; MARBERT artifacts were produced on member
+  hardware.
+- **Tests:** `make test` runs the offline unit suite (157 tests); data-dependent
   scripts need `make data` first.
 
 ## ⚠️ Known Limitations and Caveats
@@ -164,7 +171,7 @@ confidence intervals are in [`reports/phase1/report.md`](reports/phase1/report.m
   as an error.
 - Each transformer was trained with one seed; seed variance is not measured.
 - The CRF is a classical floor, not a transformer competitor.
-- mBERT's row and the four-way comparison remain incomplete until M2 publishes
-  `results/metrics/mbert.json` and predictions.
+- mBERT's hyperparameter search was intentionally skipped; its score is the
+  shipped default configuration, not a validation-selected retrain.
 - Metrics must come from `src/evaluate.py`; hand-edited table values are not
   accepted.
