@@ -12,9 +12,9 @@ model_name: bert-base-multilingual-cased
 cache_dir: data/raw
 
 epochs: 3
-batch_size: 16
-eval_batch_size: 32
-gradient_accumulation_steps: 1  # effective batch size 16
+batch_size: 8
+eval_batch_size: 16
+gradient_accumulation_steps: 2  # effective batch size 16 on a small GPU / Apple MPS
 lr: 3.0e-5
 weight_decay: 0.01
 warmup_ratio: 0.1
@@ -23,7 +23,7 @@ max_len: 128
 seed: 42
 bf16: false  # set true on Ampere+ GPUs; stays false for CPU/older GPUs
 fp16: false
-gradient_checkpointing: false  # enable only if GPU memory is tight
+gradient_checkpointing: false  # enabling it leaks memory on Apple MPS; keep off
 label_all_subwords: false  # only the first subword of a word carries its label
 
 normalization:

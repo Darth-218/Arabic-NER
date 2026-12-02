@@ -38,6 +38,7 @@ if __package__ in (None, ""):
 
 from src.approach_2_mbert.train import (
     DEFAULT_CONFIG_PATH,
+    apply_mps_safety,
     build_model_and_tokenizer,
     limit_split,
     load_config,
@@ -156,6 +157,8 @@ def run_trial(
     import torch
 
     from src.data_utils import make_token_classification_dataloader as make_loader
+
+    config = apply_mps_safety(dict(config))
 
     train_loader = make_loader(
         limit_split(train_split, config.get("max_train_samples"), "train"),

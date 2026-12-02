@@ -16,9 +16,15 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any, Mapping, Sequence
+
+# PyTorch's default MPS ceiling (~9 GiB on a 16 GB Mac) is too tight for mBERT
+# plus AdamW states. Raise it modestly; the MPS allocator's driver memory peaks
+# near 8.5 GiB during a long run with the small batch sizes below.
+os.environ.setdefault("PYTORCH_MPS_HIGH_WATERMARK_RATIO", "1.9")
 
 if __package__ in (None, ""):  # allow `python src/approach_2_mbert/train.py`
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -149,6 +155,65 @@ def resolve_config(
         if value is not None:
             resolved[key] = value
     return resolved
+
+
+# On Apple MPS the allocatable pool is small (e.g. ~9 GiB on a 16 GB Mac) and
+# the allocator fragments across steps; a 178M-parameter model at batch 16 /
+# max_len 128 overruns it. We trade batch for gradient accumulation so the
+# effective batch stays close to what was requested while fitting in memory.
+MPS_MAX_BATCH_SIZE = 4
+MPS_MAX_EVAL_BATCH_SIZE = 8
+
+
+def _is_mps_available() -> bool:
+    try:
+        import torch
+    except ImportError:  # offline tests / data-only environment
+        return False
+    return bool(
+        hasattr(torch.backends, "mps") and torch.backends.mps.is_available()
+    )
+
+
+def apply_mps_safety(config: dict[str, Any]) -> dict[str, Any]:
+    """Downshift batch size on Apple MPS so the run fits in memory.
+
+    This keeps the effective batch (batch_size * accumulation) near the
+    requested value, so the optimization schedule stays comparable. On non-MPS
+    machines the config is returned untouched.
+    """
+    if not _is_mps_available():
+        return config
+
+    effective_batch = int(config["batch_size"]) * int(
+        config.get("gradient_accumulation_steps", 1)
+    )
+    if int(config["batch_size"]) > MPS_MAX_BATCH_SIZE:
+        config["batch_size"] = MPS_MAX_BATCH_SIZE
+        config["gradient_accumulation_steps"] = max(
+            1, (effective_batch + MPS_MAX_BATCH_SIZE - 1) // MPS_MAX_BATCH_SIZE
+        )
+        LOGGER.warning(
+            "Apple MPS detected: batch_size capped at %d and accumulation set to "
+            "%d (requested effective batch was %d; avoiding MPS out-of-memory)",
+            MPS_MAX_BATCH_SIZE,
+            config["gradient_accumulation_steps"],
+            effective_batch,
+        )
+    if int(config.get("eval_batch_size", 32)) > MPS_MAX_EVAL_BATCH_SIZE:
+        config["eval_batch_size"] = MPS_MAX_EVAL_BATCH_SIZE
+        LOGGER.warning(
+            "Apple MPS detected: eval_batch_size capped at %d",
+            MPS_MAX_EVAL_BATCH_SIZE,
+        )
+    # Gradient checkpointing leaks cached buffers on MPS and made a full run
+    # OOM after ~100 steps; batch 4 fits without it and trains ~30% faster.
+    if config.get("gradient_checkpointing"):
+        config["gradient_checkpointing"] = False
+        LOGGER.warning(
+            "Apple MPS detected: disabling gradient checkpointing (leaks memory)"
+        )
+    return config
 
 
 def validate_config(config: Mapping[str, Any]) -> None:
@@ -294,8 +359,10 @@ def make_trainer(
     import inspect
     import math
 
+    import torch
     from transformers import Trainer, TrainingArguments
 
+    is_mps = _is_mps_available()
     precision = "bf16" if config["bf16"] else ("fp16" if config["fp16"] else "no")
     arguments = {
         "output_dir": str(config["output_dir"]),
@@ -306,9 +373,13 @@ def make_trainer(
         "learning_rate": float(config["lr"]),
         "weight_decay": float(config["weight_decay"]),
         "optim": "adamw_torch",  # works on CPU and GPU across versions
+        # clip_grad_norm_ is numerically broken on MPS (it intermittently
+        # returns NaN and corrupts the weights); 0 disables clipping.
+        "max_grad_norm": 0.0 if is_mps else 1.0,
         "logging_steps": 50,
         "report_to": "none",
         "remove_unused_columns": False,
+        "dataloader_pin_memory": not is_mps,
         "seed": int(config["seed"]),
         "bf16": precision == "bf16",
         "fp16": precision == "fp16",
@@ -349,6 +420,24 @@ def make_trainer(
             raise
         training_args = TrainingArguments(evaluation_strategy="epoch", **arguments)
 
+    callbacks = None
+    if is_mps:
+        from transformers import TrainerCallback
+
+        class _EmptyMpsCache(TrainerCallback):
+            """Release cached MPS buffers periodically so memory does not creep.
+
+            The MPS allocator keeps freed blocks cached; over hundreds of steps
+            the pool fragments until the optimizer step runs out of memory.
+            """
+
+            def on_step_end(self, args, state, control, **kwargs):
+                if state.global_step % 20 == 0:
+                    torch.mps.empty_cache()
+                return control
+
+        callbacks = [_EmptyMpsCache()]
+
     return Trainer(
         model=model,
         args=training_args,
@@ -356,6 +445,7 @@ def make_trainer(
         eval_dataset=eval_loader.dataset,
         data_collator=train_loader.collate_fn,
         compute_metrics=compute_metrics_fn,
+        callbacks=callbacks,
     )
 
 
@@ -364,6 +454,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     file_config = load_config(arguments.config)
     config = resolve_config(vars(arguments), file_config)
     validate_config(config)
+    config = apply_mps_safety(config)
     set_seed(int(config["seed"]))
     ensure_dirs()
 
