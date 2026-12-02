@@ -28,6 +28,7 @@ TABLE_LABELS = {
     "arabert": ("Arabic Transformer", "AraBERT"),
     "marbert": ("Advanced Arabic", "MARBERT"),
 }
+PENDING_METRIC = "__pending__"
 REQUIRED_KEYS = frozenset(
     {
         "model",
@@ -160,7 +161,7 @@ def results_table(metrics_dir: Path | None = None) -> str:
             data = read_metrics(path)
             values = tuple(f"{float(data[key]):.4f}" for key in ("precision", "recall", "f1"))
         else:
-            values = ("-", "-", "-")
+            values = (PENDING_METRIC, PENDING_METRIC, PENDING_METRIC)
         lines.append(
             f"| {approach_label} | {display_name} | "
             f"{values[0]} | {values[1]} | {values[2]} |"

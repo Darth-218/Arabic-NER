@@ -1,8 +1,8 @@
 # mBERT — Hyperparameter Search (issue 4.3)
 
-**Owner:** Member 2 (Jannah Ashraf) · **Status:** script ready; run on the VM to
-populate the table. Selection is done on **validation F1** — the test split is
-untouched until issue 4.4.
+**Owner:** Member 2 (Jannah Ashraf) · **Status:** deferred; the script is ready
+but no search was run, so all result cells are `__pending__`. Selection is done
+on **validation F1** — the test split stays untouched until issue 4.4.
 
 ## Why a staged search
 
@@ -41,12 +41,12 @@ Trainer settings as `train.py`, but saves no checkpoints. The script writes:
 
 | Stage | Run | LR | Epochs | Batch | Max len | Precision | Recall | F1 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | `lr2e5_e3_bs16_len128` | 2e-5 | 3 | 16 | 128 | _pending_ | _pending_ | _pending_ |
-| 1 | `lr3e5_e3_bs16_len128` | 3e-5 | 3 | 16 | 128 | _pending_ | _pending_ | _pending_ |
-| 1 | `lr5e5_e3_bs16_len128` | 5e-5 | 3 | 16 | 128 | _pending_ | _pending_ | _pending_ |
-| 2 | best lr + 1 epoch | _pending_ | 4 | 16 | 128 | _pending_ | _pending_ | _pending_ |
-| 3 | best + batch 8 | _pending_ | 4 | 8 | 128 | _pending_ | _pending_ | _pending_ |
-| 4 | best + max_len 96 | _pending_ | 4 | 8 | 96 | _pending_ | _pending_ | _pending_ |
+| 1 | `lr2e5_e3_bs16_len128` | 2e-5 | 3 | 16 | 128 | __pending__ | __pending__ | __pending__ |
+| 1 | `lr3e5_e3_bs16_len128` | 3e-5 | 3 | 16 | 128 | __pending__ | __pending__ | __pending__ |
+| 1 | `lr5e5_e3_bs16_len128` | 5e-5 | 3 | 16 | 128 | __pending__ | __pending__ | __pending__ |
+| 2 | best lr + 1 epoch | __pending__ | 4 | 16 | 128 | __pending__ | __pending__ | __pending__ |
+| 3 | best + batch 8 | __pending__ | 4 | 8 | 128 | __pending__ | __pending__ | __pending__ |
+| 4 | best + max_len 96 | __pending__ | 4 | 8 | 96 | __pending__ | __pending__ | __pending__ |
 
 **Best so far:** _pending full run_.
 

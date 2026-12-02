@@ -71,7 +71,10 @@ def test_write_metrics_rejects_unknown_model_and_missing_keys(tmp_path: Path) ->
 
 
 def test_results_table_marks_missing_models_and_reads_valid(tmp_path: Path) -> None:
-    assert "| Multilingual | mBERT | - | - | - |" in results_table(tmp_path)
+    assert (
+        "| Multilingual | mBERT | __pending__ | __pending__ | __pending__ |"
+        in results_table(tmp_path)
+    )
     write_metrics(
         model="mbert",
         split="test",
@@ -95,5 +98,5 @@ def test_update_readme_table_requires_exactly_one_table(tmp_path: Path, monkeypa
     )
     update_readme_table(readme)
     text = readme.read_text(encoding="utf-8")
-    assert "| Classical | CRF | - | - | - |" in text
+    assert "| Classical | CRF | __pending__ | __pending__ | __pending__ |" in text
     assert "| Advanced Arabic | MARBERT |" in text
