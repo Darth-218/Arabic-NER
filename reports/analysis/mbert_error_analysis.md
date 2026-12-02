@@ -1,10 +1,10 @@
 # mBERT — Error Analysis (issue 4.4)
 
 **Owner:** Member 2 (Jannah Ashraf) · **Status:** filled from the full 3-epoch run
-(test F1 **0.8809**, validation F1 **0.8839**). The run uses the shipped config
-(`lr 3e-5`, 3 epochs, effective batch 16, `max_len` 128); the reduced
-hyperparameter search (issue 4.3) will be recorded separately and may supersede
-these numbers.
+(test F1 **0.8809**, validation F1 **0.8839**). The run uses the final shipped
+config (`lr 3e-5`, 3 epochs, effective batch 16, `max_len` 128). Issue 4.3
+hyperparameter search was intentionally skipped (no retraining), so these
+numbers are canonical and will not be superseded by a search winner.
 
 ## How to reproduce
 

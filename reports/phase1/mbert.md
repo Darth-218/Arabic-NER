@@ -6,11 +6,11 @@
 `reports/analysis/mbert_hparam_search.md`, `reports/analysis/mbert_error_analysis.md`,
 `results/models/mbert/` (git-ignored checkpoints).
 
-> Status: **full run complete; reduced hyperparameter search pending**. The
+> Status: **full run complete; issue 4.3 search intentionally skipped**. The
 > 3-epoch canonical run finished (**test F1 0.8809**, validation F1 0.8839) and
-> all metrics/predictions/plots are committed. The 4.3 search is planned as a
-> 1-epoch proxy on 4k samples (macOS/MPS) and its table below is still pending;
-> no metric cell is hand-edited or estimated — every number is read from
+> all metrics/predictions/plots are committed. The shipped default config is
+> final: no hyperparameter search was executed and no model was retrained. No
+> metric cell is hand-edited or estimated — every number is read from
 > `results/metrics/mbert{,_validation}.json`.
 
 ## 1. Method in plain terms
@@ -70,27 +70,23 @@ pretraining rather than to the transformer architecture, which all three share.
   buffers), and `max_grad_norm` is 0 on MPS because `clip_grad_norm_` was
   intermittently producing NaNs there. None of these settings changes the
   objective; they only make the same configuration fit in 9 GiB.
-- Hyperparameters are selected **on validation only** with the staged search in
-  `src/approach_2_mbert/hparam_search.py` (lr → epochs → batch size → `max_len`).
-  The test split was not touched until the final evaluation.
-- Reference point for the search (the shipped full run, not a coordinate
-  trial): lr 3e-5, 3 epochs, effective batch 16, `max_len` 128 → **validation
-  F1 0.8839**.
+- Hyperparameter search (issue 4.3) was intentionally **skipped** for this
+  deliverable: a staged/reduced search on Apple MPS takes hours, and any
+  non-default winner would require a full retrain, which was out of scope. The
+  test split was not touched beyond the final evaluation.
+- Final configuration (shipped): lr 3e-5, 3 epochs, effective batch 16,
+  `max_len` 128. The only tuning evidence is the full-run validation curve:
+  validation F1 rose 0.842 → 0.871 → 0.884 across epochs 1–3 (Trainer
+  subword-level logs).
 
-| lr | epochs | batch | max_len | Validation F1 |
-| ---: | ---: | ---: | ---: | ---: |
-| 2e-5 | 3 | 16 | 128 | __pending__ |
-| 3e-5 | 3 | 16 | 128 | 0.8839 (full run) |
-| 5e-5 | 3 | 16 | 128 | __pending__ |
-| winner | 4 | 16 | 128 | __pending__ |
-| winner | 4 | 8 | 128 | __pending__ |
-| winner | 4 | 8 | 96 | __pending__ |
+| Configuration | lr | epochs | Effective batch | `max_len` | Validation F1 |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Shipped (final) | 3e-5 | 3 | 16 | 128 | 0.8839 |
 
-Selected: **default config (lr 3e-5, 3 epochs, effective batch 16, max_len
-128)**, pending the reduced 1-epoch proxy search. The 4.3 search has not run
-yet; when it finishes, `reports/analysis/mbert_hparam_search.{md,json}` will
-record the trials and any winning config will be retrained and regenerated
-before this line is updated.
+Final: **default config (lr 3e-5, 3 epochs, effective batch 16, `max_len`
+128)**. Issue 4.3 is recorded as skipped in
+`reports/analysis/mbert_hparam_search.md`; no search trial was run and no
+retrain followed.
 
 ## 5. Results
 
@@ -151,8 +147,9 @@ python src/approach_2_mbert/predict.py --model_dir results/models/mbert \
 python src/evaluate.py --model mbert --split validation --config configs/mbert.yaml
 python src/evaluate.py --model mbert --split test --config configs/mbert.yaml
 
-# optional: re-run the validation-selected search
-python src/approach_2_mbert/hparam_search.py
+# optional future work (not run for this deliverable): hyperparameter search
+python src/approach_2_mbert/hparam_search.py --reduced --dry-run
+python src/approach_2_mbert/hparam_search.py --reduced
 ```
 
 `make train MODEL=mbert`, `make predict MODEL=mbert` and
@@ -160,3 +157,5 @@ python src/approach_2_mbert/hparam_search.py
 Apple/MPS training takes about 5.3 h for 3 epochs (1,250 steps/epoch); prediction
 and evaluation are much faster and evaluation is CPU-only. The MPS safety
 overrides are applied automatically by `train.py`; no extra flags are needed.
+The search commands above are documented for future work; they were not run for
+this report, and the shipped config was not changed.
