@@ -1,0 +1,57 @@
+{
+  "model": "mbert",
+  "approach": "multilingual_transformer",
+  "owner": "member_2",
+  "split": "validation",
+  "precision": 0.8779,
+  "recall": 0.89,
+  "f1": 0.8839,
+  "per_entity": {
+    "PER": {
+      "precision": 0.9053948397185301,
+      "recall": 0.910615989515072,
+      "f1": 0.9079979090433873,
+      "support": 3815
+    },
+    "ORG": {
+      "precision": 0.8375136314067612,
+      "recall": 0.8542825361512792,
+      "f1": 0.8458149779735683,
+      "support": 3596
+    },
+    "LOC": {
+      "precision": 0.8887187340479836,
+      "recall": 0.9030082987551867,
+      "f1": 0.8958065346025212,
+      "support": 3856
+    }
+  },
+  "config": {
+    "model": "mbert",
+    "approach": "multilingual_transformer",
+    "owner": "member_2",
+    "model_name": "bert-base-multilingual-cased",
+    "cache_dir": "data/raw",
+    "epochs": 3,
+    "batch_size": 8,
+    "eval_batch_size": 16,
+    "gradient_accumulation_steps": 2,
+    "lr": 3e-05,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "max_len": 128,
+    "seed": 42,
+    "bf16": false,
+    "fp16": false,
+    "gradient_checkpointing": false,
+    "label_all_subwords": false,
+    "normalization": {
+      "strip_diacritics": true,
+      "remove_tatweel": true,
+      "normalize_alef": true,
+      "normalize_ya": true
+    },
+    "output_dir": "results/models/mbert"
+  },
+  "timestamp": "2026-12-02T18:07:49.365444+00:00"
+}
