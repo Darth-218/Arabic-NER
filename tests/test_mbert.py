@@ -293,6 +293,80 @@ def test_build_summary_picks_the_best_validation_score() -> None:
     assert "OutOfMemoryError" in markdown
 
 
+def test_reduced_proxy_trials_use_one_epoch_and_isolate_knobs() -> None:
+    from src.approach_2_mbert import hparam_search
+
+    trials = hparam_search.reduced_stage1_grid()
+    assert [trial["lr"] for trial in trials] == [2e-5, 3e-5, 5e-5]
+    assert all(
+        trial["epochs"] == 1
+        and trial["batch_size"] == 16
+        and trial["max_len"] == 128
+        for trial in trials
+    )
+
+    best = {"lr": 5e-5, "epochs": 3, "batch_size": 16, "max_len": 128}
+    batch_trial = hparam_search.reduced_batch_trial(best)
+    assert (batch_trial["epochs"], batch_trial["batch_size"], batch_trial["max_len"]) == (
+        1,
+        8,
+        128,
+    )
+    len_trial = hparam_search.reduced_len_trial({**best, "batch_size": 8})
+    assert (len_trial["epochs"], len_trial["batch_size"], len_trial["max_len"]) == (
+        1,
+        8,
+        96,
+    )
+    assert {batch_trial["lr"], len_trial["lr"]} == {5e-5}
+
+
+def test_build_run_config_treats_trial_batch_as_effective_batch() -> None:
+    from src.approach_2_mbert import hparam_search
+
+    config = hparam_search.build_run_config(base_config(), _trial(batch_size=8))
+    assert config["batch_size"] == 8
+    assert config["gradient_accumulation_steps"] == 1
+
+
+def test_build_summary_reduced_mode_keeps_the_default_when_it_wins() -> None:
+    from src.approach_2_mbert import hparam_search
+
+    rows = [
+        {
+            **_trial(name="lr3e5_e1_bs16_len128", lr=3e-5, epochs=1),
+            "precision": 0.88,
+            "recall": 0.89,
+            "f1": 0.885,
+        }
+    ]
+    summary = hparam_search.build_summary(
+        rows, [], mode="reduced", max_samples=4000
+    )
+
+    assert summary["best_is_default"] is True
+    assert summary["mode"] == "reduced"
+    assert "No non-default knob won" in summary["next_step"]
+    markdown = hparam_search.render_markdown(summary)
+    assert "reduced 1-epoch proxy" in markdown
+    assert "No retrain" in markdown
+
+    better = [
+        {
+            **_trial(name="lr5e5_e1_bs16_len128", lr=5e-5, epochs=1),
+            "precision": 0.90,
+            "recall": 0.91,
+            "f1": 0.905,
+        }
+    ]
+    summary = hparam_search.build_summary(
+        better, [], mode="reduced", max_samples=4000
+    )
+    assert summary["best_is_default"] is False
+    assert "lr=5e-05" in summary["next_step"]
+    assert "epochs=3" in summary["next_step"]
+
+
 # --- predictions (issue 4.4) -----------------------------------------------
 
 
